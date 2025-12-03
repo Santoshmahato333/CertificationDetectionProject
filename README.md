@@ -1,57 +1,57 @@
-# 🎓 Blockchain Certificate Verification System
+# Blockchain Certificate Verification System
 
-> A complete decentralized application for issuing and verifying educational certificates on the Ethereum blockchain. Tamper-proof, transparent, and instantly verifiable.
+A decentralized application for issuing and verifying educational certificates on the Ethereum blockchain. This system ensures tamper-proof, transparent, and instantly verifiable digital credentials.
 
-[![MIT License](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
-[![Solidity](https://img.shields.io/badge/Solidity-0.8.20-blue.svg)](https://soliditylang.org/)
-[![React](https://img.shields.io/badge/React-18.2-blue.svg)](https://reactjs.org/)
-[![Ethereum](https://img.shields.io/badge/Ethereum-Sepolia-purple.svg)](https://sepolia.etherscan.io/)
+## Overview
 
----
+This project provides a complete blockchain-based certificate verification system that enables educational institutions to issue immutable digital certificates on the Ethereum blockchain. Students can share certificates via QR codes, and anyone can verify their authenticity instantly through blockchain verification.
 
-## 📖 Overview
+## Features
 
-This is a complete blockchain-based certificate verification system that allows educational institutions to issue tamper-proof digital certificates on the Ethereum blockchain. Students can share certificates via QR codes, and anyone can verify their authenticity instantly.
+- Immutable certificate records stored on Ethereum blockchain
+- Instant verification through blockchain technology
+- MetaMask wallet integration for Web3 connectivity
+- Modern responsive UI built with React and Tailwind CSS
+- 3D verification animations using Three.js
+- Fast certificate lookups with Supabase PostgreSQL database
+- QR code generation for easy certificate sharing
+- Etherscan integration for transaction verification
+- Role-based access control for authorized issuers only
 
-### ✨ Key Features
+## Technology Stack
 
-- 🔐 **Immutable Records** - Certificates stored on Ethereum blockchain, impossible to forge or alter
-- ✅ **Instant Verification** - Verify any certificate in seconds using blockchain technology
-- 🌐 **Web3 Integration** - Seamless MetaMask wallet connection
-- 🎨 **Modern UI** - Beautiful, responsive design built with React and Tailwind CSS
-- 🎭 **3D Animations** - Stunning verification animations powered by Three.js
-- 📊 **Database Layer** - Fast certificate lookups with Supabase (PostgreSQL)
-- 📱 **QR Code Generation** - Easy certificate sharing and scanning
-- 🔍 **Blockchain Explorer** - Direct integration with Etherscan for transaction verification
-- 🔒 **Access Control** - Only authorized issuers can create certificates
+**Frontend**
+- React 18
+- Vite
+- Tailwind CSS
+- Three.js
+- React Router
 
----
+**Blockchain**
+- Solidity 0.8.20
+- Hardhat
+- Ethers.js
+- Web3.js
 
-## 🛠️ Tech Stack
+**Database**
+- Supabase (PostgreSQL)
 
-| Category | Technologies |
-|----------|-------------|
-| **Frontend** | React 18, Vite, Tailwind CSS, Three.js, React Router |
-| **Blockchain** | Solidity 0.8.20, Hardhat, Ethers.js, Web3.js |
-| **Database** | Supabase (PostgreSQL) |
-| **Network** | Ethereum Sepolia Testnet |
-| **Wallet** | MetaMask |
-| **APIs** | Infura/Alchemy (RPC), Etherscan |
+**Network**
+- Ethereum Sepolia Testnet
 
----
+**Services**
+- MetaMask
+- Infura or Alchemy (RPC Provider)
+- Etherscan API
 
-## 📋 Prerequisites
+## Prerequisites
 
-Before you begin, ensure you have:
+- Node.js (v18 or higher)
+- npm or yarn
+- MetaMask browser extension
+- Git
 
-- **Node.js** (v18 or higher)
-- **npm** or **yarn**
-- **MetaMask** browser extension
-- **Git**
-
----
-
-## 🚀 Quick Start
+## Installation
 
 ### 1. Clone the Repository
 
@@ -74,45 +74,52 @@ Create a `.env` file in the root directory:
 cp .env.example .env
 ```
 
-Fill in your credentials (see [API_REGISTRATION_GUIDE.md](API_REGISTRATION_GUIDE.md) for detailed instructions):
+Add your credentials to the `.env` file:
 
 ```env
-# Supabase
-VITE_SUPABASE_URL=your_supabase_url
+# Supabase Configuration
+VITE_SUPABASE_URL=your_supabase_project_url
 VITE_SUPABASE_ANON_KEY=your_supabase_anon_key
 
-# Ethereum RPC
-VITE_SEPOLIA_RPC=https://sepolia.infura.io/v3/YOUR_KEY
-SEPOLIA_RPC_URL=https://sepolia.infura.io/v3/YOUR_KEY
+# Ethereum RPC Configuration
+VITE_SEPOLIA_RPC=https://sepolia.infura.io/v3/YOUR_INFURA_KEY
+SEPOLIA_RPC_URL=https://sepolia.infura.io/v3/YOUR_INFURA_KEY
 
-# Contract (will be filled after deployment)
+# Smart Contract Address (fill after deployment)
 VITE_CONTRACT_ADDRESS=
 
-# Deployment
+# Deployment Configuration
 PRIVATE_KEY=your_metamask_private_key
 ETHERSCAN_API_KEY=your_etherscan_api_key
 ```
 
+**Important:** Never commit your `.env` file to version control. It is already listed in `.gitignore`.
+
 ### 4. Set Up Supabase Database
 
-1. Create a Supabase project at [supabase.com](https://supabase.com)
-2. Run the SQL script from `database/setup.sql` in your Supabase SQL editor
-3. Verify that `certificates` and `issuers` tables are created
+1. Create a new project at [supabase.com](https://supabase.com)
+2. Navigate to the SQL Editor in your Supabase dashboard
+3. Run the complete SQL script from `database/setup.sql`
+4. Verify that the `certificates` and `issuers` tables have been created
 
-### 5. Get Test ETH
+### 5. Obtain Test ETH
 
-Get Sepolia test ETH from a faucet:
+Get Sepolia test ETH from one of these faucets:
+
 - [Alchemy Sepolia Faucet](https://www.alchemy.com/faucets/ethereum-sepolia)
 - [Infura Faucet](https://www.infura.io/faucet/sepolia)
 - [QuickNode Faucet](https://faucet.quicknode.com/ethereum/sepolia)
 
 ### 6. Deploy Smart Contract
 
+Compile and deploy the smart contract to Sepolia testnet:
+
 ```bash
+npx hardhat compile
 npx hardhat run scripts/deploy.js --network sepolia
 ```
 
-Copy the deployed contract address and paste it into your `.env` file as `VITE_CONTRACT_ADDRESS`.
+After successful deployment, copy the contract address from the console output and add it to your `.env` file as `VITE_CONTRACT_ADDRESS`.
 
 ### 7. Start Development Server
 
@@ -120,194 +127,124 @@ Copy the deployed contract address and paste it into your `.env` file as `VITE_C
 npm run dev
 ```
 
-Visit `http://localhost:3000` 🎉
+The application will be available at `http://localhost:3000`
 
----
-
-## 📚 Documentation
-
-Comprehensive guides are available:
-
-| Document | Description |
-|----------|-------------|
-| [API_REGISTRATION_GUIDE.md](API_REGISTRATION_GUIDE.md) | Step-by-step guide to get all API keys |
-| [GETTING_STARTED.md](GETTING_STARTED.md) | Complete setup walkthrough |
-| [ARCHITECTURE.md](ARCHITECTURE.md) | System architecture and design patterns |
-| [TESTING.md](TESTING.md) | Testing guide and best practices |
-| [DEPLOYMENT.md](DEPLOYMENT.md) | Production deployment checklist |
-| [TROUBLESHOOTING.md](TROUBLESHOOTING.md) | Common issues and solutions |
-| [PROJECT_SUMMARY.md](PROJECT_SUMMARY.md) | Complete project overview |
-
----
-
-## 📂 Project Structure
+## Project Structure
 
 ```
 CertificationDetectionProject/
-├── contracts/                    # Solidity smart contracts
-│   └── CertificateVerification.sol
-├── scripts/                      # Deployment scripts
-│   └── deploy.js
-├── database/                     # Database schema
-│   └── setup.sql
+├── contracts/
+│   └── CertificateVerification.sol    # Smart contract for certificate management
+├── scripts/
+│   └── deploy.js                       # Deployment script
+├── database/
+│   └── setup.sql                       # Database schema
 ├── src/
-│   ├── components/              # React components
-│   │   ├── Header.jsx
-│   │   ├── Home.jsx
-│   │   ├── IssueCertificate.jsx
-│   │   ├── VerifyCertificate.jsx
-│   │   └── ThreeAnimation.jsx
-│   ├── utils/                   # Utility functions
-│   │   ├── web3Config.js       # Web3 & contract setup
-│   │   └── supabaseClient.js   # Database operations
-│   ├── App.jsx                  # Main app component
-│   └── main.jsx                 # Entry point
-├── hardhat.config.cjs           # Hardhat configuration
-├── vite.config.js              # Vite configuration
-├── tailwind.config.js          # Tailwind CSS config
-└── package.json                # Dependencies
+│   ├── components/
+│   │   ├── Header.jsx                  # Navigation header
+│   │   ├── Home.jsx                    # Landing page
+│   │   ├── IssueCertificate.jsx       # Certificate issuance form
+│   │   ├── VerifyCertificate.jsx      # Certificate verification interface
+│   │   └── ThreeAnimation.jsx         # 3D verification animation
+│   ├── utils/
+│   │   ├── web3Config.js              # Web3 and contract configuration
+│   │   └── supabaseClient.js          # Database operations
+│   ├── App.jsx                         # Main application component
+│   └── main.jsx                        # Application entry point
+├── hardhat.config.cjs                  # Hardhat configuration
+├── vite.config.js                      # Vite build configuration
+├── tailwind.config.js                  # Tailwind CSS configuration
+└── package.json                        # Project dependencies
 ```
 
----
+## How It Works
 
-## 🎯 How It Works
+### Certificate Issuance Process
 
-### Issuing a Certificate
+1. Institution connects MetaMask wallet (must be authorized issuer)
+2. Institution enters student name, course details, and issue date
+3. System generates a unique certificate hash from the provided data
+4. Certificate data is stored on the Ethereum blockchain via smart contract
+5. Certificate details are saved to Supabase database for efficient queries
+6. System generates a unique QR code containing the certificate ID
 
-1. **Connect Wallet** - Institution connects MetaMask (must be authorized issuer)
-2. **Fill Form** - Enter student name, course, and date
-3. **Generate Hash** - System creates unique certificate hash
-4. **Blockchain Transaction** - Certificate stored on Ethereum
-5. **Database Save** - Certificate details saved to Supabase for fast lookup
-6. **QR Code** - Unique QR code generated for easy sharing
+### Certificate Verification Process
 
-### Verifying a Certificate
+1. User enters certificate ID or scans QR code
+2. System queries Supabase database for certificate details
+3. System retrieves certificate data from blockchain using the hash
+4. On-chain and off-chain data are compared for consistency
+5. Verification result is displayed with visual confirmation
 
-1. **Enter ID** - User enters certificate ID or scans QR code
-2. **Database Lookup** - Quick search in Supabase
-3. **Blockchain Verification** - Hash verified on Ethereum
-4. **Comparison** - On-chain and off-chain data compared
-5. **Result** - Verification status displayed with 3D animation
-
----
-
-## 🔧 Available Scripts
+## Available Commands
 
 ```bash
 # Development
 npm run dev              # Start development server
-
-# Building
 npm run build           # Build for production
 npm run preview         # Preview production build
 
-# Blockchain
+# Blockchain Operations
 npm run compile         # Compile smart contracts
 npm run deploy          # Deploy to Sepolia testnet
-npm run test            # Run contract tests
-
-# Code Quality
-npm run lint            # Run ESLint
+npm run test            # Run smart contract tests
 ```
 
----
+## Usage Guide
 
-## 🌐 Usage Examples
+### For Educational Institutions
 
-### For Institutions (Issuers)
+1. Connect your MetaMask wallet to the Sepolia network
+2. Navigate to the "Issue Certificate" page
+3. Fill in the student information form
+4. Click "Issue Certificate" and confirm the transaction in MetaMask
+5. Save the generated certificate ID and share the QR code with the student
 
-1. Connect MetaMask wallet (Sepolia network)
-2. Navigate to "Issue Certificate"
-3. Fill in student details
-4. Click "Issue Certificate" and confirm transaction
-5. Share the certificate ID and QR code with the student
+### For Certificate Verification
 
-### For Verifiers
-
-1. Navigate to "Verify Certificate"
-2. Enter certificate ID (or scan QR code)
-3. Click "Verify"
-4. View verification results with blockchain proof
+1. Navigate to the "Verify Certificate" page
+2. Enter the certificate ID or scan the QR code
+3. Click "Verify" to initiate blockchain verification
+4. Review the verification results and blockchain transaction details
 
 ### For Students
 
-- Receive digital certificate with unique ID
-- Share via QR code or certificate ID
-- Anyone can verify authenticity anytime
-- No dependency on institution's website
+- Receive your digital certificate with a unique identifier
+- Share your certificate via QR code or certificate ID
+- Anyone can verify your certificate authenticity at any time
+- Certificate remains valid independent of institution availability
 
----
+## Security Considerations
 
-## 🔐 Security Features
+- Private keys are stored only in `.env` file and never hardcoded
+- Only authorized issuer addresses can create certificates
+- All certificate data is cryptographically hashed
+- Blockchain provides immutable and tamper-proof storage
+- Supabase implements row-level security policies
+- All data verification compares on-chain and off-chain sources
 
-- ✅ **Private Key Protection** - Never hardcoded, stored only in `.env`
-- ✅ **Access Control** - Only authorized issuers can create certificates
-- ✅ **Tamper-Proof** - Blockchain ensures data integrity
-- ✅ **RLS Policies** - Row-level security in Supabase
-- ✅ **Hash Verification** - All data verified against blockchain
+## Contributing
 
----
-
-## 🌍 Deployment to Production
-
-See [DEPLOYMENT.md](DEPLOYMENT.md) for complete production deployment guide including:
-
-- Mainnet deployment checklist
-- Security hardening
-- Performance optimization
-- Monitoring setup
-
----
-
-## 🤝 Contributing
-
-Contributions are welcome! Please:
+Contributions are welcome. Please follow these steps:
 
 1. Fork the repository
-2. Create a feature branch (`git checkout -b feature/amazing-feature`)
-3. Commit changes (`git commit -m 'Add amazing feature'`)
-4. Push to branch (`git push origin feature/amazing-feature`)
+2. Create a feature branch (`git checkout -b feature/your-feature`)
+3. Commit your changes (`git commit -m 'Add your feature'`)
+4. Push to the branch (`git push origin feature/your-feature`)
 5. Open a Pull Request
 
----
+## License
 
-## 📄 License
+This project is licensed under the MIT License. See the [LICENSE](LICENSE) file for details.
 
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+## Resources
 
----
-
-## 🙏 Acknowledgments
-
-- Built with modern Web3 technologies
-- Powered by Ethereum blockchain
-- UI inspired by modern design principles
-- Thanks to the open-source community
-
----
-
-## 📞 Support & Resources
-
-**Need Help?**
-- 📖 Check [TROUBLESHOOTING.md](TROUBLESHOOTING.md)
-- 📚 Read [GETTING_STARTED.md](GETTING_STARTED.md)
-- 🔑 See [API_REGISTRATION_GUIDE.md](API_REGISTRATION_GUIDE.md)
-
-**Useful Links:**
 - [Hardhat Documentation](https://hardhat.org/docs)
 - [Solidity Documentation](https://docs.soliditylang.org/)
 - [React Documentation](https://react.dev/)
 - [Supabase Documentation](https://supabase.com/docs)
 - [MetaMask Documentation](https://docs.metamask.io/)
-
----
-
-<div align="center">
-
-**⭐ Star this repo if you find it useful!**
-
-Made with ❤️ for blockchain education
-
-</div>
+- [Web3.js Documentation](https://web3js.readthedocs.io/)
+- [Ethers.js Documentation](https://docs.ethers.org/)
 
 
